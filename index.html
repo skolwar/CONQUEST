@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONQUEST — Gaming Social Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #06040d;
+      --bg-panel: #0c0818;
+      --bg-card: #130e24;
+      --bg-card-hover: #19132f;
+      --bg-inset: #080512;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-accent: rgba(139, 92, 246, 0.5);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #b7afd9;
+      --text-muted: #766c9e;
+
+      --accent-violet: #8b5cf6;
+      --accent-violet-bright: #a78bfa;
+      --accent-indigo: #6366f1;
+      --accent-cyan: #22d3ee;
+
+      --status-green: #10b981;
+      --status-red: #f43f5e;
+      --status-amber: #f59e0b;
+
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+
+      --topbar-h: 64px;
+      --sidebar-w: 248px;
+      --rail-w: 332px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(980px 520px at 12% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(840px 480px at 90% 2%, rgba(139, 92, 246, 0.15), transparent 60%),
+        radial-gradient(620px 420px at 52% 100%, rgba(34, 211, 238, 0.06), transparent 62%);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .display { font-family: 'Rajdhani', 'Inter', sans-serif; letter-spacing: 0.04em; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    svg.icon { width: 16px; height: 16px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40; min-height: var(--topbar-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 22px; background: rgba(8, 5, 16, 0.9); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; width: calc(var(--sidebar-w) - 22px); flex-shrink: 0; font-weight: 700; font-size: 20px; letter-spacing: 0.1em; color: var(--text-primary); text-decoration: none; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #4f46e5, #8b5cf6 58%, #06b6d4); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35); }
+
+    .search-wrap { position: relative; flex: 1; max-width: 340px; min-width: 140px; }
+    .search-wrap .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .search-input { width: 100%; height: 38px; padding: 0 14px 0 38px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-primary); font-size: 13px; outline: none; }
+    .search-input:focus { border-color: var(--border-accent); }
+
+    .top-nav { display: flex; gap: 4px; background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 4px; border-radius: var(--radius-md); flex-shrink: 0; }
+    .top-nav button { background: none; border: none; padding: 6px 11px; border-radius: 7px; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .top-nav button.active { color: var(--text-primary); background: rgba(139, 92, 246, 0.22); box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.35); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .economy-cluster { display: inline-flex; align-items: center; height: 36px; border-radius: var(--radius-sm); border: 1px solid rgba(245, 158, 11, 0.32); background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(19, 14, 36, 0.92)); overflow: hidden; }
+    .wallet-amount { padding: 0 11px; color: #fde68a; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .shop-trigger { height: 100%; padding: 0 11px; border: none; border-left: 1px solid rgba(245, 158, 11, 0.24); background: rgba(139, 92, 246, 0.24); color: #f3e8ff; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .shop-trigger.active, .shop-trigger:hover { background: rgba(139, 92, 246, 0.45); }
+
+    .profile-chip { height: 36px; padding: 0 10px 0 4px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-card); display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-primary); cursor: pointer; white-space: nowrap; }
+    .avatar { width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #6366f1, #a855f7); border: 2px solid rgba(167, 139, 250, 0.45); flex-shrink: 0; transition: all 0.2s ease; }
+    .avatar-sm { width: 28px; height: 28px; font-size: 10.5px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--status-green); display: inline-block; }
+
+    /* Cosmetics */
+    .frame-cyber { border-color: #22d3ee !important; box-shadow: 0 0 0 2px rgba(34,211,238,0.28), 0 0 20px rgba(34,211,238,0.6) !important; }
+    .frame-solar { border-color: #f59e0b !important; box-shadow: 0 0 0 2px rgba(245,158,11,0.3), 0 0 22px rgba(245,158,11,0.65) !important; }
+    .frame-crimson { border-color: #f43f5e !important; box-shadow: 0 0 0 2px rgba(244,63,94,0.3), 0 0 20px rgba(244,63,94,0.6) !important; }
+
+    .name-gradient { background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .name-gold { color: #fde68a !important; text-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
+
+    @keyframes bgShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes scanMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(240%); } }
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    @keyframes portalPulse { 0%, 100% { transform: scale(0.95); opacity: 0.7; } 50% { transform: scale(1.12); opacity: 1; } }
+
+    .banner-default { background: linear-gradient(135deg, #1b143b 0%, #0d091c 100%); }
+    .banner-anime-rail {
+      background: linear-gradient(120deg, #181036 0%, #3b1d6e 36%, #0e7490 72%, #140d2b 100%);
+      background-size: 240% 240%; animation: bgShift 9s ease infinite;
+    }
+    .banner-anime-rail::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 32px);
+    }
+    .banner-cyber-rain {
+      background: radial-gradient(420px 220px at 78% 20%, rgba(34,211,238,0.34), transparent 65%), linear-gradient(135deg, #09152b 0%, #1d1240 60%, #07050e 100%);
+    }
+    .banner-cyber-rain::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(34,211,238,0.18), transparent);
+      animation: scanMove 3.2s linear infinite;
+    }
+    .banner-meme-gif {
+      background: linear-gradient(135deg, #2e1065 0%, #701a75 48%, #0f172a 100%);
+    }
+    .banner-meme-gif .meme-ticker {
+      position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; white-space: nowrap;
+      background: rgba(0, 0, 0, 0.58); border-top: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 11px; font-weight: 800; color: #fde047; padding: 3px 0; pointer-events: none;
+    }
+    .banner-meme-gif .meme-ticker span { display: inline-block; padding-left: 100%; animation: marquee 8s linear infinite; }
+    .banner-portal {
+      background: radial-gradient(circle at 78% 50%, rgba(168,85,247,0.55), rgba(34,211,238,0.18) 38%, #090613 75%);
+    }
+    .banner-portal::before {
+      content: ""; position: absolute; right: 48px; top: 50%; width: 120px; height: 120px; margin-top: -60px;
+      border-radius: 999px; border: 2px solid rgba(34,211,238,0.55); box-shadow: 0 0 32px rgba(139,92,246,0.75);
+      animation: portalPulse 2.8s ease-in-out infinite; pointer-events: none;
+    }
+
+    .fx-glow { box-shadow: 0 0 30px rgba(139,92,246,0.38), inset 0 1px 0 rgba(255,255,255,0.14) !important; border-color: rgba(167,139,250,0.6) !important; }
+    .fx-crt { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px) !important; }
+
+    /* Shell */
+    .shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--rail-w); gap: 22px; max-width: 1680px; margin: 0 auto; padding: 22px 24px 86px; align-items: start; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); box-shadow: 0 12px 30px rgba(0,0,0,0.32); }
+
+    /* Sidebar */
+    .sidebar { position: sticky; top: calc(var(--topbar-h) + 22px); display: flex; flex-direction: column; gap: 14px; background: var(--bg-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 14px; }
+    .nav-group { display: flex; flex-direction: column; gap: 3px; }
+    .nav-item { width: 100%; background: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); color: var(--text-secondary); font-size: 13px; font-weight: 600; border: 1px solid transparent; cursor: pointer; text-align: left; }
+    .nav-item-left { display: flex; align-items: flex-start; gap: 11px; }
+    .nav-item-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-sub { font-size: 11px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+    .nav-item:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .nav-item.active { background: rgba(139,92,246,0.18); color: var(--text-primary); border-color: rgba(139,92,246,0.38); box-shadow: inset 3px 0 0 var(--accent-violet); }
+    .divider { height: 1px; background: var(--border-subtle); }
+
+    .level-card { padding: 12px; border-radius: var(--radius-md); background: var(--bg-inset); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+    .progress-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-indigo), var(--accent-violet), var(--accent-cyan)); transition: width 0.25s ease; }
+
+    /* Main Column */
+    .main-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+    .page-title { font-size: 24px; font-weight: 700; line-height: 1; padding-bottom: 12px; }
+    .tabs { display: flex; gap: 18px; flex-wrap: wrap; }
+    .tab { position: relative; padding: 0 2px 12px; background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab.active { color: var(--text-primary); }
+    .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--accent-violet), var(--accent-cyan)); }
+
+    .composer { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .composer-top { display: flex; gap: 12px; align-items: center; }
+    .composer-input { flex: 1; min-width: 0; height: 42px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-inset); color: var(--text-primary); padding: 0 14px; font-size: 13.5px; outline: none; }
+    .composer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn { height: 34px; padding: 0 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.04); color: var(--text-secondary); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .btn:hover:not(:disabled) { color: var(--text-primary); border-color: var(--border-strong); background: rgba(255,255,255,0.08); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-indigo), var(--accent-violet)); border-color: rgba(167,139,250,0.42); color: #fff; }
+    .btn-equipped { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+
+    .post-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .post-author { display: flex; gap: 11px; align-items: center; }
+    .post-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .react-btn { background: none; border: none; color: var(--text-secondary); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 7px; border-radius: 6px; }
+    .react-btn.active { color: var(--accent-violet-bright); background: rgba(139,92,246,0.14); }
+
+    .empty-state { padding: 34px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; border-style: dashed; border-color: rgba(255,255,255,0.14); }
+    .empty-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.25); display: grid; place-items: center; color: var(--accent-violet-bright); font-weight: 800; }
+
+    /* Shop & Live Preview */
+    .preview-strip { position: relative; overflow: hidden; padding: 18px 20px; border-radius: var(--radius-xl); border: 1px solid var(--border-accent); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .shop-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .shop-preview { position: relative; height: 88px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); overflow: hidden; display: grid; place-items: center; background: var(--bg-inset); }
+    .rarity-chip { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+    .rar-rare { background: rgba(34,211,238,0.14); color: #67e8f9; }
+    .rar-epic { background: rgba(168,85,247,0.18); color: #e9d5ff; }
+    .rar-legendary { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .rar-gif { background: rgba(244,63,94,0.18); color: #fda4af; }
+    .title-pill { display: inline-flex; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(139,92,246,0.24); border: 1px solid rgba(167,139,250,0.38); color: #e9d5ff; margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sub-card { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    /* Right Rail */
+    .rail { position: sticky; top: calc(var(--topbar-h) + 22px); display: flex; flex-direction: column; gap: 16px; }
+    .rail-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .rail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rail-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rail-empty { padding: 14px; border-radius: var(--radius-md); background: var(--bg-inset); border: 1px dashed var(--border-subtle); text-align: center; color: var(--text-muted); font-size: 12px; }
+    .rail-row { padding: 10px; border-radius: var(--radius-md); background: var(--bg-inset); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* Modal & Mobile Bar */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(5,3,12,0.75); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 16px; }
+    .modal { width: 100%; max-width: 440px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+    .field input, .field select { height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-inset); color: var(--text-primary); padding: 0 12px; font-size: 13px; }
+
+    .mobile-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: rgba(8,5,16,0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--border-subtle); padding: 6px 10px; justify-content: space-around; }
+    .mobile-nav button { background: none; border: none; color: var(--text-muted); font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+    .mobile-nav button.active { color: var(--text-primary); background: rgba(139,92,246,0.2); }
+
+    .toast-wrap { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; gap: 8px; }
+    .toast { padding: 11px 14px; border-radius: var(--radius-md); background: #19122e; border: 1px solid var(--border-accent); color: var(--text-primary); font-size: 12.5px; font-weight: 600; }
+
+    @media (max-width: 1360px) { .top-nav { display: none; } .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1240px) {
+      .shell { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+      .rail { position: static; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 880px) {
+      .topbar { flex-wrap: wrap; }
+      .brand { width: auto; }
+      .topbar-left { flex-basis: 100%; order: 2; }
+      .shell { grid-template-columns: 1fr; }
+      .sidebar, .rail { display: none; }
+      .mobile-nav { display: flex; }
+      .shop-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand display" href="#feed" data-route="feed">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" style="color:#fff;width:19px;height:19px;stroke-width:2.2"><path d="M12 2L4 6v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        CONQUEST
+      </a>
+      <div class="search-wrap">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" class="search-input" type="search" />
+      </div>
+    </div>
+
+    <nav class="top-nav">
+      <button class="active" data-route="feed" data-i18n="top_home">Home</button>
+      <button data-route="clash" data-i18n="top_clash">Tournaments</button>
+      <button data-route="challenges" data-i18n="top_challenges">Challenges</button>
+      <button data-route="profile" data-i18n="top_profile">War Card</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="economy-cluster">
+        <span id="walletPill" class="wallet-amount tabular">0 CQ</span>
+        <button id="shopTopBtn" class="shop-trigger" data-route="shop" type="button">
+          <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+          <span data-i18n="shop_btn">Shop</span>
+        </button>
+      </div>
+      <button id="authOpenBtn" class="profile-chip" type="button">
+        <div id="userAvatar" class="avatar avatar-sm">ME</div>
+        <div style="line-height:1.15;text-align:left;">
+          <div id="userName" style="font-weight:700;">Guest Player</div>
+          <div style="font-size:10.5px;color:var(--text-muted);"><span class="status-dot"></span> <span id="userLevel">LVL 1</span></div>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="nav-group" id="sideNav">
+        <button class="nav-item active" data-route="feed"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-item-text" data-i18n="nav_feed">FEED</span></span></button>
+        <button class="nav-item" data-route="challenges"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="nav-item-text" data-i18n="nav_challenges">CHALLENGES</span></span></button>
+        <button class="nav-item" data-route="clash"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="19" y1="21" x2="21" y2="19"/></svg><span class="nav-item-text"><span data-i18n="nav_clash">CLASH</span><span class="nav-sub" data-i18n="nav_clash_sub">PVP tournaments</span></span></span></button>
+        <button class="nav-item" data-route="shop"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg><span class="nav-item-text"><span data-i18n="nav_shop">CQ SHOP</span><span class="nav-sub" data-i18n="nav_shop_sub">GIFs & War Card</span></span></span></button>
+        <button class="nav-item" data-route="profile"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg><span class="nav-item-text"><span data-i18n="nav_profile">MY PROFILE</span><span class="nav-sub">War Card</span></span></span></button>
+        <button class="nav-item" data-route="settings"><span class="nav-item-left"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83"/></svg><span class="nav-item-text" data-i18n="nav_settings">SETTINGS</span></span></button>
+      </nav>
+      <div class="divider"></div>
+      <div class="level-card">
+        <div class="rail-head">
+          <span id="sidebarLevel" class="display tabular" style="font-size:17px;font-weight:700;">LEVEL 1</span>
+          <span id="sidebarXp" class="muted tabular" style="font-size:11px;">0 / 1,000 XP</span>
+        </div>
+        <div class="progress-track"><div id="sidebarXpBar" class="progress-fill"></div></div>
+        <button id="dailyClaimBtn" class="btn btn-primary" type="button" style="width:100%;justify-content:center;margin-top:4px;"></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section id="view-feed" class="view" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="page-header">
+          <h1 class="page-title display" data-i18n="nav_feed">FEED</h1>
+          <div class="tabs">
+            <button class="tab active" data-tab="for-you" data-i18n="tab_for_you">For You</button>
+            <button class="tab" data-tab="following" data-i18n="tab_following">Following</button>
+            <button class="tab" data-tab="new" data-i18n="tab_new">New</button>
+          </div>
+        </div>
+        <form id="composerForm" class="panel composer">
+          <div class="composer-top">
+            <div id="composerAvatar" class="avatar">ME</div>
+            <input id="composerInput" class="composer-input" type="text" />
+          </div>
+          <div class="composer-bottom">
+            <span class="muted" data-i18n="zero_hint">Zero-state mode: ready for Supabase live feed</span>
+            <button class="btn btn-primary" type="submit" data-i18n="publish_post">Publish Post</button>
+          </div>
+        </form>
+        <div id="feedList" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </section>
+
+      <section id="view-shop" class="view hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-header">
+          <h1 class="page-title display" data-i18n="shop_heading">CQ COSMETICS SHOP</h1>
+          <div class="tabs" id="shopTabs">
+            <button class="tab active" data-shop-cat="all" data-i18n="cat_all">All</button>
+            <button class="tab" data-shop-cat="banner" data-i18n="cat_banners">Animated Banners</button>
+            <button class="tab" data-shop-cat="frame" data-i18n="cat_frames">Frames</button>
+            <button class="tab" data-shop-cat="name" data-i18n="cat_names">Name Styles</button>
+            <button class="tab" data-shop-cat="title" data-i18n="cat_titles">Titles</button>
+            <button class="tab" data-shop-cat="fx" data-i18n="cat_fx">FX</button>
+          </div>
+        </div>
+
+        <div id="shopLivePreview" class="preview-strip banner-default">
+          <div style="display:flex;align-items:center;gap:14px;position:relative;z-index:2;">
+            <div id="previewAvatar" class="avatar" style="width:56px;height:56px;font-size:18px;">ME</div>
+            <div>
+              <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:#e9d5ff;" data-i18n="live_preview">Live War Card Preview</div>
+              <div id="previewName" class="display" style="font-size:24px;font-weight:700;line-height:1.1;">Guest Player</div>
+              <div id="previewTitle" class="title-pill hidden"></div>
+            </div>
+          </div>
+          <div style="position:relative;z-index:2;display:flex;gap:8px;">
+            <button id="clearPreviewBtn" class="btn" type="button" data-i18n="reset_preview">Reset Preview</button>
+          </div>
+        </div>
+
+        <div id="shopGrid" class="shop-grid"></div>
+      </section>
+
+      <section id="view-challenges" class="view hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-header">
+          <h1 class="page-title display" data-i18n="nav_challenges">CHALLENGES</h1>
+          <button id="submitProofBtn" class="btn btn-primary" type="button" data-i18n="submit_proof">Submit Match Proof</button>
+        </div>
+        <div id="proofsList" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </section>
+
+      <section id="view-clash" class="view hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-header">
+          <h1 class="page-title display" data-i18n="nav_clash">CLASH</h1>
+          <button id="createLobbyBtn" class="btn btn-primary" type="button" data-i18n="create_lobby">+ Create Lobby</button>
+        </div>
+        <div id="clashList" class="grid-2"></div>
+      </section>
+
+      <section id="view-profile" class="view hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-header">
+          <h1 class="page-title display">WAR CARD</h1>
+          <button class="btn" type="button" data-route="shop" data-i18n="customize_btn">Customize in Shop</button>
+        </div>
+        <div id="warCard" class="preview-strip banner-default" style="padding:28px 24px;">
+          <div style="display:flex;align-items:center;gap:16px;position:relative;z-index:2;">
+            <div id="profileAvatar" class="avatar" style="width:68px;height:68px;font-size:22px;">ME</div>
+            <div>
+              <h2 id="profileName" class="display" style="font-size:28px;line-height:1;">Guest Player</h2>
+              <div id="profileTitle" class="title-pill hidden"></div>
+              <div id="profileMeta" class="muted tabular" style="margin-top:6px;"></div>
+            </div>
+          </div>
+          <div style="position:relative;z-index:2;text-align:right;">
+            <div class="muted" style="font-size:11px;text-transform:uppercase;" data-i18n="owned_cosmetics">Owned Cosmetics</div>
+            <div id="ownedCount" class="display tabular" style="font-size:26px;font-weight:700;">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-header"><h1 class="page-title display" data-i18n="nav_settings">SETTINGS</h1></div>
+        <div class="panel" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div class="field" style="max-width:280px;">
+            <label for="langSelect" data-i18n="settings_lang_label">Interface Language</label>
+            <select id="langSelect">
+              <option value="en">English (EN)</option>
+              <option value="ru">Русский (RU)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="addTestCoinsBtn" class="btn" type="button">+500 CQ (Dev)</button>
+            <button id="resetStateBtn" class="btn" type="button" data-i18n="reset_zero">Reset to Zero</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="rail">
+      <section class="panel rail-card">
+        <div class="rail-head"><span class="rail-title" data-i18n="equipped_title">Equipped Cosmetics</span></div>
+        <div id="railEquipped" class="rail-empty"></div>
+      </section>
+      <section class="panel rail-card">
+        <div class="rail-head"><span class="rail-title" data-i18n="rail_proofs">Pending Proofs</span></div>
+        <div id="railProofs" class="rail-empty">0</div>
+      </section>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-route="feed" data-i18n="nav_feed">FEED</button>
+    <button data-route="shop" data-i18n="shop_btn">Shop</button>
+    <button data-route="clash" data-i18n="nav_clash">CLASH</button>
+    <button data-route="profile">WAR CARD</button>
+    <button data-route="settings" data-i18n="nav_settings">SETTINGS</button>
+  </nav>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalCard" class="panel modal"></div>
+  </div>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'conquest_v3_state';
+    // B6/B7: current save format version. v0 = legacy saves without schemaVersion (B1-B5).
+    const SCHEMA_VERSION = 1;
+    const CORRUPT_BACKUP_KEY = STORAGE_KEY + '_corrupt_backup';
+    const SAFETY_BACKUP_KEY = STORAGE_KEY + '_safety_backup';
+
+    const I18N = {
+      en: {
+        top_home: 'Home', top_clash: 'Tournaments', top_challenges: 'Challenges', top_profile: 'War Card',
+        nav_feed: 'FEED', nav_challenges: 'CHALLENGES', nav_clash: 'CLASH', nav_clash_sub: 'PVP tournaments',
+        nav_shop: 'CQ SHOP', nav_shop_sub: 'GIFs & War Card', nav_profile: 'MY PROFILE', nav_settings: 'SETTINGS',
+        shop_btn: 'Shop', shop_heading: 'CQ COSMETICS SHOP', cat_all: 'All', cat_banners: 'Animated Banners',
+        cat_frames: 'Frames', cat_names: 'Name Styles', cat_titles: 'Titles', cat_fx: 'FX',
+        live_preview: 'Live War Card Preview', reset_preview: 'Reset Preview', customize_btn: 'Customize in Shop',
+        tab_for_you: 'For You', tab_following: 'Following', tab_new: 'New',
+        zero_hint: 'Zero-state mode: ready for Supabase live feed', publish_post: 'Publish Post',
+        search_placeholder: 'Search posts, GIF banners, frames...', composer_placeholder: 'Publish the first post (+100 XP once a day)...',
+        daily_claim: 'Claim Daily (+100 CQ)', daily_claimed: 'Daily Claimed',
+        equipped_title: 'Equipped Cosmetics', equipped_empty: 'Nothing equipped yet', rail_proofs: 'Pending Proofs',
+        owned_cosmetics: 'Owned Cosmetics', submit_proof: 'Submit Match Proof', create_lobby: '+ Create Lobby',
+        settings_lang_label: 'Interface Language', reset_zero: 'Reset to Zero',
+        buy: 'Buy', equip: 'Equip', equipped: 'Equipped', preview: 'Preview',
+        toast_lang: 'Language switched to English', toast_no_cq: 'Not enough CQ', toast_daily: '+100 CQ & +100 XP claimed',
+        toast_save_failed: 'Could not save progress: browser storage is unavailable. Progress will be lost when the page is closed.',
+        toast_storage_full: 'Could not save progress: browser storage is full. Progress will be lost when the page is closed.',
+        toast_load_corrupt: 'Saved progress was damaged and could not be loaded. A backup copy was kept; starting with default progress.',
+        follow: 'Follow', unfollow: 'Unfollow', delete_post: 'Delete',
+        feed_empty: 'Feed is currently empty',
+        feed_following_empty_title: 'No subscriptions yet',
+        feed_following_empty_hint: 'Follow authors to see their posts here.',
+        feed_following_no_posts: 'No posts from people you follow yet.',
+        feed_search_empty: 'No posts match your search'
+      },
+      ru: {
+        top_home: 'Главная', top_clash: 'Турниры', top_challenges: 'Квесты', top_profile: 'War Card',
+        nav_feed: 'ЛЕНТА', nav_challenges: 'ИСПЫТАНИЯ', nav_clash: 'ПРОТИВОСТОЯНИЯ', nav_clash_sub: 'PVP-турниры',
+        nav_shop: 'МАГАЗИН CQ', nav_shop_sub: 'GIF и War Card', nav_profile: 'ПРОФИЛЬ', nav_settings: 'НАСТРОЙКИ',
+        shop_btn: 'Магазин', shop_heading: 'МАГАЗИН ОФОРМЛЕНИЯ CQ', cat_all: 'Всё', cat_banners: 'Анимации',
+        cat_frames: 'Рамки', cat_names: 'Ники', cat_titles: 'Титулы', cat_fx: 'Эффекты',
+        live_preview: 'Живой предпросмотр War Card', reset_preview: 'Сбросить примерку', customize_btn: 'Оформить в магазине',
+        tab_for_you: 'Для тебя', tab_following: 'Подписки', tab_new: 'Новое',
+        zero_hint: 'Нулевой старт: готово к подключению Supabase', publish_post: 'Опубликовать',
+        search_placeholder: 'Поиск постов, GIF-баннеров, рамок...', composer_placeholder: 'Напиши первый пост (+100 XP раз в день)...',
+        daily_claim: 'Забрать дейли (+100 CQ)', daily_claimed: 'Дейли получен',
+        equipped_title: 'Надетая косметика', equipped_empty: 'Ничего не надето', rail_proofs: 'На проверке',
+        owned_cosmetics: 'Куплено предметов', submit_proof: 'Отправить пруф матча', create_lobby: '+ Создать лобби',
+        settings_lang_label: 'Язык интерфейса', reset_zero: 'Сбросить в ноль',
+        buy: 'Купить', equip: 'Надеть', equipped: 'Надето', preview: 'Примерка',
+        toast_lang: 'Язык переключён на русский', toast_no_cq: 'Недостаточно CQ', toast_daily: 'Получено +100 CQ и +100 XP',
+        toast_save_failed: 'Не удалось сохранить прогресс: хранилище браузера недоступно. Прогресс будет потерян после закрытия страницы.',
+        toast_storage_full: 'Не удалось сохранить прогресс: хранилище браузера переполнено. Прогресс будет потерян после закрытия страницы.',
+        toast_load_corrupt: 'Сохранённый прогресс повреждён и не был загружен. Резервная копия сохранена; запущен прогресс по умолчанию.',
+        follow: 'Подписаться', unfollow: 'Отписаться', delete_post: 'Удалить',
+        feed_empty: 'Лента пока пуста',
+        feed_following_empty_title: 'Подписок пока нет',
+        feed_following_empty_hint: 'Подпишитесь на авторов, чтобы видеть их посты здесь.',
+        feed_following_no_posts: 'У авторов, на которых вы подписаны, пока нет постов.',
+        feed_search_empty: 'По вашему запросу постов не найдено'
+      }
+    };
+
+    const SHOP_CATALOG = [
+      { id: 'bn_anime_rail', name: 'Anime Railway Dusk (GIF)', category: 'banner', rarity: 'gif', price: 350, cssClass: 'banner-anime-rail' },
+      { id: 'bn_meme_gif', name: 'Meme 360 Overdrive (GIF)', category: 'banner', rarity: 'gif', price: 300, cssClass: 'banner-meme-gif', ticker: 'NO SCOPE // 360 CLUTCH // CONQUEST MEME HUB // ' },
+      { id: 'bn_cyber_rain', name: 'Cyber Rain Neon', category: 'banner', rarity: 'epic', price: 260, cssClass: 'banner-cyber-rain' },
+      { id: 'bn_portal', name: 'Void Portal Pulse', category: 'banner', rarity: 'legendary', price: 480, cssClass: 'banner-portal' },
+      { id: 'fr_cyber', name: 'Cyber Cyan Frame', category: 'frame', rarity: 'rare', price: 150, cssClass: 'frame-cyber' },
+      { id: 'fr_crimson', name: 'Crimson Edge Frame', category: 'frame', rarity: 'epic', price: 250, cssClass: 'frame-crimson' },
+      { id: 'fr_solar', name: 'Solar Gold Frame', category: 'frame', rarity: 'legendary', price: 400, cssClass: 'frame-solar' },
+      { id: 'nm_grad', name: 'Neon Gradient Nick', category: 'name', rarity: 'epic', price: 220, cssClass: 'name-gradient' },
+      { id: 'nm_gold', name: 'Champion Gold Nick', category: 'name', rarity: 'legendary', price: 380, cssClass: 'name-gold' },
+      { id: 'tt_waifu', name: 'Rail Waifu / Main', category: 'title', rarity: 'gif', price: 180, label: 'Rail Main' },
+      { id: 'tt_clutch', name: 'Clutch King', category: 'title', rarity: 'rare', price: 120, label: 'Clutch King' },
+      { id: 'fx_glow', name: 'Violet Aura FX', category: 'fx', rarity: 'epic', price: 300, cssClass: 'fx-glow' },
+      { id: 'fx_crt', name: 'CRT Scanlines FX', category: 'fx', rarity: 'rare', price: 190, cssClass: 'fx-crt' }
+    ];
+
+    const LOCAL_USER_ID = 'local-user';
+    const FEED_TABS = ['for-you', 'following', 'new'];
+    const DEFAULT_ROUTE = 'feed';
+    const ROUTES = Array.from(document.querySelectorAll('.view'))
+      .map((v) => v.id.replace(/^view-/, ''))
+      .filter(Boolean);
+    const resolveRoute = (route) => (ROUTES.includes(route) ? route : DEFAULT_ROUTE);
+
+    // B4: progression tuning. Legacy saves already used xpNext = 1000 for level 1,
+    // so every level costs the same XP_PER_LEVEL (linear progression).
+    const XP_PER_LEVEL = 1000;
+    // Posting grants XP once per local calendar day, on the first post only.
+    const POST_XP_REWARD = 100;
+
+    const zeroState = () => ({
+      schemaVersion: SCHEMA_VERSION,
+      // B10: cross-tab sync metadata. stateRev grows on every local save;
+      // stateUpdatedAt is the primary commit order (higher wins, ties: higher rev,
+      // then canonical payload). See the B10 contract below.
+      stateRev: 0,
+      stateUpdatedAt: 0,
+      lang: 'en',
+      user: { id: LOCAL_USER_ID, name: 'Guest Player', tag: 'ME', level: 1, xp: 0, xpNext: XP_PER_LEVEL, balance: 0 },
+      lastDailyClaimDate: null,
+      lastPostXpDate: null,
+      activeRoute: 'feed',
+      feedTab: 'for-you',
+      following: [],
+      shopCat: 'all',
+      posts: [],
+      proofs: [],
+      clashes: [],
+      ownedIds: [],
+      equipped: { banner: null, frame: null, name: null, title: null, fx: null }
+    });
+
+    const EQUIP_CATEGORIES = ['banner', 'frame', 'name', 'title', 'fx'];
+
+    // B3: Daily Reward constants. Declared before the storage layer so the v0 -> v1
+    // migration can use the same local-date helpers during initial load.
+    const DAILY_REWARD_CQ = 100;
+    const DAILY_REWARD_XP = 100;
+    const LOCAL_DATE_KEY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+    // ---- B6: safe storage layer ----------------------------------------------------------
+    // Every localStorage access can throw (private mode, disabled cookies/storage, sandboxed
+    // iframes, quota). Nothing here may crash the app, delete user data, or retry in a loop.
+    function getStorage() {
+      try { return typeof localStorage === 'undefined' ? null : localStorage; }
+      catch { return null; }
+    }
+
+    function storageGet(key) {
+      const storage = getStorage();
+      if (!storage) return { ok: false, value: null, reason: 'unavailable' };
+      try { return { ok: true, value: storage.getItem(key), reason: null }; }
+      catch { return { ok: false, value: null, reason: 'unavailable' }; }
+    }
+
+    function isQuotaError(e) {
+      if (!e) return false;
+      const name = String(e.name || '');
+      const code = typeof e.code === 'number' ? e.code : -1;
+      return name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || code === 22 || code === 1014;
+    }
+
+    // Single low-level write. Returns true only when setItem actually succeeded.
+    function storageSet(key, value) {
+      const storage = getStorage();
+      if (!storage) return false;
+      try { storage.setItem(key, value); return true; }
+      catch { return false; }
+    }
+
+    // Single low-level write that reports why it failed (used by persist() for user feedback).
+    function storageSetDetailed(key, value) {
+      const storage = getStorage();
+      if (!storage) return { ok: false, reason: 'unavailable' };
+      try { storage.setItem(key, value); return { ok: true, reason: null }; }
+      catch (e) { return { ok: false, reason: isQuotaError(e) ? 'quota' : 'unavailable' }; }
+    }
+
+    const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+    // ---- B7: schema migrations & canonical normalization --------------------------------
+    // Future-version detection: a save written by a newer app version is backed up
+    // untouched to SAFETY_BACKUP_KEY before this app version may overwrite anything.
+    // Migration registry: key = source version, value = function(raw) -> raw at next version.
+    // v0 is the legacy B1-B5 format (no schemaVersion field). Fields were normalized lazily
+    // in earlier stages; the v1 migration makes that normalization canonical and explicit.
+    const MIGRATIONS = {
+      0: (raw) => migrateV0ToV1(raw)
+    };
+
+    function migrateV0ToV1(raw) {
+      const next = { ...raw, schemaVersion: 1 };
+      // v0 -> v1:
+      //  - B3: legacy `dailyClaimed` boolean had no date. `true` is anchored to the
+      //    migration day (no duplicate reward on the same day, expires next local day);
+      //    `false`/missing means "not claimed". A valid existing date always wins.
+      if (!isValidLocalDateKey(next.lastDailyClaimDate)) {
+        next.lastDailyClaimDate = next.dailyClaimed === true ? getLocalDateKey() : null;
+      }
+      delete next.dailyClaimed;
+      //  - user.* progression/wallet fields are recomputed canonically by normalizeState()
+      //  - legacy posts/following shapes are accepted as-is and validated by normalizeContent
+      return next;
+    }
+
+    function readSchemaVersion(raw) {
+      const v = raw && raw.schemaVersion;
+      return Number.isInteger(v) && v >= 0 ? v : 0;
+    }
+
+    function runMigrations(raw) {
+      let current = { ...raw };
+      let version = readSchemaVersion(current);
+      let steps = 0;
+      while (version < SCHEMA_VERSION && steps <= SCHEMA_VERSION) {
+        const migrate = MIGRATIONS[version];
+        if (typeof migrate !== 'function') break;
+        try { current = migrate(current); } catch { break; }
+        const nextVersion = readSchemaVersion(current);
+        if (nextVersion <= version) break;
+        version = nextVersion;
+        steps++;
+      }
+      return { data: current, version };
+    }
+
+    function parseStoredRaw(text) {
+      if (typeof text !== 'string' || text.trim() === '') return { ok: true, raw: null, corrupt: false };
+      try {
+        const parsed = JSON.parse(text);
+        if (!isPlainObject(parsed)) return { ok: false, raw: null, corrupt: true };
+        return { ok: true, raw: parsed, corrupt: false };
+      } catch {
+        return { ok: false, raw: null, corrupt: true };
+      }
+    }
+
+    function loadInitialState() {
+      const base = zeroState();
+      const read = storageGet(STORAGE_KEY);
+      if (!read.ok) {
+        // Storage unavailable: run entirely from defaults in memory. Never touch the stored value.
+        return { state: base, raw: null, corrupt: false, storageOk: false };
+      }
+      const parsed = parseStoredRaw(read.value);
+      if (!parsed.ok) {
+        // Corrupted JSON: keep the user's bytes in a separate quarantine key (never overwrite
+        // them silently), start from defaults. The main key is only replaced on the next
+        // successful user action, so a fresh backup copy is kept every time.
+        if (read.value) storageSet(CORRUPT_BACKUP_KEY, read.value);
+        return { state: base, raw: null, corrupt: true, storageOk: true };
+      }
+      if (!parsed.raw) return { state: base, raw: null, corrupt: false, storageOk: true };
+      const migrated = runMigrations(parsed.raw);
+      const rawAtVersion = { ...migrated.data };
+      delete rawAtVersion.schemaVersion;
+      const sourceVersion = readSchemaVersion(parsed.raw);
+      return { state: { ...base, ...migrated.data, schemaVersion: SCHEMA_VERSION }, raw: rawAtVersion, corrupt: false, storageOk: true, sourceVersion, rawText: read.value };
+    }
+
+    const initialLoad = loadInitialState();
+    if (initialLoad.sourceVersion > SCHEMA_VERSION && initialLoad.rawText) {
+      // Save came from a newer app version: keep the original text untouched in a safety
+      // key before this older version can overwrite the main key.
+      storageSet(SAFETY_BACKUP_KEY, initialLoad.rawText);
+    }
+    let state = initialLoad.state;
+    let previewOverride = { banner: null, frame: null, name: null, title: null, fx: null };
+
+    // B3: Daily Reward. One claim per local calendar day.
+    // Local-only build: there is no server/Supabase clock yet, so the browser's local
+    // calendar date (YYYY-MM-DD, explicit local timezone, never UTC) is the single source of truth.
+
+    function getLocalDateKey(date = new Date()) {
+      const d = date instanceof Date ? date : new Date(date);
+      if (!Number.isFinite(d.getTime())) return null;
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function isValidLocalDateKey(value) {
+      if (typeof value !== 'string') return false;
+      const m = LOCAL_DATE_KEY_RE.exec(value);
+      if (!m) return false;
+      const year = Number(m[1]), month = Number(m[2]), day = Number(m[3]);
+      const d = new Date(year, month - 1, day);
+      return d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day;
+    }
+
+    function canClaimDaily(now = new Date()) {
+      const today = getLocalDateKey(now);
+      if (!today) return false;
+      const last = state.lastDailyClaimDate;
+      // Only a strictly earlier local calendar date restores the reward.
+      // Same-day, malformed, or "future" dates (clock rollback / westward timezone shift) block it.
+      return last === null || (isValidLocalDateKey(last) && last < today);
+    }
+
+    // Atomically (synchronously) checks the day and applies the reward once.
+    function tryClaimDailyReward(now = new Date()) {
+      if (!canClaimDaily(now)) return false;
+      state.lastDailyClaimDate = getLocalDateKey(now);
+      grantCq(DAILY_REWARD_CQ);
+      grantXp(DAILY_REWARD_XP);
+      return true;
+    }
+
+    // B4: XP & progression. `user.xp` stays the cumulative lifetime XP (legacy format);
+    // `level`, `xpNext`, current-level XP and the progress bar are derived from it.
+    function sanitizeXp(value) {
+      if (typeof value !== 'number' && typeof value !== 'string') return 0;
+      if (typeof value === 'string' && value.trim() === '') return 0;
+      const n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return Math.min(Math.floor(n), Number.MAX_SAFE_INTEGER);
+    }
+
+    function computeLevelProgress(totalXp) {
+      const xp = sanitizeXp(totalXp);
+      const level = Math.floor(xp / XP_PER_LEVEL) + 1;
+      const xpIntoLevel = xp - (level - 1) * XP_PER_LEVEL;
+      const xpNext = XP_PER_LEVEL;
+      const progressPct = xpNext > 0 ? Math.min(100, Math.max(0, Math.floor((xpIntoLevel / xpNext) * 100))) : 0;
+      return { xp, level, xpIntoLevel, xpNext, progressPct };
+    }
+
+    function syncProgressFromXp() {
+      let changed = false;
+      const prog = computeLevelProgress(state.user.xp);
+      if (state.user.xp !== prog.xp) { state.user.xp = prog.xp; changed = true; }
+      if (state.user.level !== prog.level) { state.user.level = prog.level; changed = true; }
+      if (state.user.xpNext !== prog.xpNext) { state.user.xpNext = prog.xpNext; changed = true; }
+      return changed;
+    }
+
+    // Single entry point for every XP reward. Sanitizes the amount (no negative/NaN gains)
+    // and recalculates level/progress in the same synchronous step, so UI re-renders never add XP.
+    function grantXp(amount) {
+      const gain = sanitizeXp(amount);
+      if (gain <= 0) return 0;
+      state.user.xp = Math.min(Number.MAX_SAFE_INTEGER, sanitizeXp(state.user.xp) + gain);
+      syncProgressFromXp();
+      return gain;
+    }
+
+    function grantDailyPostXp(now = new Date()) {
+      const today = getLocalDateKey(now);
+      if (!today || state.lastPostXpDate === today) return 0;
+      state.lastPostXpDate = today;
+      return grantXp(POST_XP_REWARD);
+    }
+
+    // B5: CQ wallet integrity. CQ is a separate currency from XP; the balance can only change
+    // through grantCq/buyShopItem and never goes below zero.
+    function sanitizeCq(value) {
+      if (typeof value !== 'number' && typeof value !== 'string') return 0;
+      if (typeof value === 'string' && value.trim() === '') return 0;
+      const n = Number(value);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return Math.min(Math.floor(n), Number.MAX_SAFE_INTEGER);
+    }
+
+    function grantCq(amount) {
+      const gain = sanitizeCq(amount);
+      if (gain <= 0) return 0;
+      state.user.balance = Math.min(Number.MAX_SAFE_INTEGER, sanitizeCq(state.user.balance) + gain);
+      return gain;
+    }
+
+    function buyShopItem(item) {
+      if (!item) return { ok: false, reason: 'unknown_item' };
+      const balance = sanitizeCq(state.user.balance);
+      state.user.balance = balance; // heal a corrupt balance before any decision
+      if (state.ownedIds.includes(item.id)) {
+        // Already owned: never charge twice, just re-equip.
+        state.equipped[item.category] = item.id;
+        return { ok: true, alreadyOwned: true };
+      }
+      const price = sanitizeCq(item.price);
+      if (price <= 0 || balance < price) return { ok: false, reason: 'insufficient_funds' };
+      state.user.balance = balance - price;
+      state.ownedIds.push(item.id);
+      state.equipped[item.category] = item.id;
+      return { ok: true, alreadyOwned: false };
+    }
+
+    // ---- B7: canonical state validation (used on load and before every save) --------------
+    function normalizeDailyState(target = state) {
+      let changed = false;
+      if (!isValidLocalDateKey(target.lastDailyClaimDate)) {
+        const migrated = target.dailyClaimed === true ? getLocalDateKey() : null;
+        if (target.lastDailyClaimDate !== migrated) changed = true;
+        target.lastDailyClaimDate = migrated;
+      }
+      if (!isValidLocalDateKey(target.lastPostXpDate)) {
+        if (target.lastPostXpDate !== null) changed = true;
+        target.lastPostXpDate = null;
+      }
+      if (Object.prototype.hasOwnProperty.call(target, 'dailyClaimed')) {
+        delete target.dailyClaimed;
+        changed = true;
+      }
+      return changed;
+    }
+
+    function normalizeUserState(target = state) {
+      let changed = false;
+      const defaults = zeroState().user;
+      if (!isPlainObject(target.user)) { target.user = { ...defaults }; return true; }
+      const u = target.user;
+      if (typeof u.id !== 'string' || !u.id) { u.id = LOCAL_USER_ID; changed = true; }
+      if (typeof u.name !== 'string' || !u.name.trim()) { u.name = defaults.name; changed = true; }
+      if (typeof u.tag !== 'string' || !u.tag.trim()) { u.tag = defaults.tag; changed = true; }
+      const before = { xp: u.xp, level: u.level, xpNext: u.xpNext, balance: u.balance };
+      const prog = computeLevelProgress(u.xp);
+      u.xp = prog.xp; u.level = prog.level; u.xpNext = prog.xpNext;
+      u.balance = sanitizeCq(u.balance);
+      if (before.xp !== u.xp || before.level !== u.level || before.xpNext !== u.xpNext || before.balance !== u.balance) changed = true;
+      return changed;
+    }
+
+    function normalizeInventoryState(target = state) {
+      let changed = false;
+      const known = new Map(SHOP_CATALOG.map((item) => [item.id, item.category]));
+      if (!Array.isArray(target.ownedIds)) { target.ownedIds = []; changed = true; }
+      else {
+        // Keep non-empty string ids; drop duplicates and garbage (null/numbers/objects).
+        // Unknown string ids are preserved so a newer catalog is not lost on load.
+        const seen = new Set();
+        const clean = [];
+        for (const id of target.ownedIds) {
+          if (typeof id === 'string' && id && !seen.has(id)) { seen.add(id); clean.push(id); }
+        }
+        if (clean.length !== target.ownedIds.length || clean.some((id, i) => id !== target.ownedIds[i])) {
+          target.ownedIds = clean; changed = true;
+        }
+      }
+      if (!isPlainObject(target.equipped)) {
+        target.equipped = { banner: null, frame: null, name: null, title: null, fx: null }; changed = true;
+      } else {
+        const eq = target.equipped;
+        for (const category of EQUIP_CATEGORIES) {
+          const current = eq[category];
+          // An equipped item must exist in the catalog and be owned; otherwise unequip.
+          if (current === undefined) { eq[category] = null; changed = true; continue; }
+          if (current === null) continue;
+          if (typeof current !== 'string' || known.get(current) !== category || !target.ownedIds.includes(current)) {
+            eq[category] = null; changed = true;
+          }
+        }
+        for (const key of Object.keys(eq)) {
+          if (!EQUIP_CATEGORIES.includes(key)) { delete eq[key]; changed = true; }
+        }
+      }
+      return changed;
+    }
+
+    function normalizeRecordList(list, isValid, fix) {
+      if (!Array.isArray(list)) return { list: [], changed: true };
+      let changed = false;
+      const out = [];
+      for (const entry of list) {
+        if (isValid(entry)) out.push(entry);
+        else {
+          const fixed = fix ? fix(entry) : null;
+          if (fixed) out.push(fixed);
+          changed = true;
+        }
+      }
+      return { list: out, changed };
+    }
+
+    function normalizeContentState(target = state) {
+      let changed = false;
+
+      if (!FEED_TABS.includes(target.feedTab)) { target.feedTab = 'for-you'; changed = true; }
+      if (!ROUTES.includes(target.activeRoute)) { target.activeRoute = DEFAULT_ROUTE; changed = true; }
+      if (target.shopCat !== 'all' && !SHOP_CATALOG.some((i) => i.category === target.shopCat)) { target.shopCat = 'all'; changed = true; }
+      if (!I18N[target.lang]) { target.lang = 'en'; changed = true; }
+
+      // Following: keep valid entries, repair missing timestamps, deduplicate by authorId.
+      if (!Array.isArray(target.following)) { target.following = []; changed = true; }
+      else {
+        const seen = new Set();
+        const clean = [];
+        for (const f of target.following) {
+          if (!isPlainObject(f) || typeof f.authorId !== 'string' || !f.authorId || f.authorId === target.user.id) { changed = true; continue; }
+          if (seen.has(f.authorId)) { changed = true; continue; }
+          seen.add(f.authorId);
+          if (!Number.isFinite(f.createdAt)) { clean.push({ ...f, createdAt: Date.now() }); changed = true; }
+          else clean.push(f);
+        }
+        target.following = clean;
+      }
+
+      // Posts: drop non-objects, repair the minimal shape needed by the feed renderer.
+      // B8: author cosmetics snapshot (authorCosmetics) and authorTag are normalized, never
+      // filled from the current user's equipped items.
+      const posts = normalizeRecordList(
+        target.posts,
+        (p) => isPlainObject(p) && typeof p.id === 'string' && p.id && typeof p.text === 'string'
+          && typeof p.author === 'string' && typeof p.time === 'string'
+          && typeof p.likes === 'number' && Number.isFinite(p.likes) && p.likes >= 0
+          && typeof p.liked === 'boolean',
+        (p) => {
+          if (!isPlainObject(p) || typeof p.text !== 'string') return null;
+          const id = (typeof p.id === 'string' && p.id) || Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          const likes = Number.isFinite(p.likes) && p.likes > 0 ? Math.floor(p.likes) : 0;
+          const fixed = {
+            ...p,
+            id,
+            text: p.text,
+            author: typeof p.author === 'string' ? p.author : (typeof p.authorId === 'string' && p.authorId ? p.authorId : target.user.name),
+            time: typeof p.time === 'string' ? p.time : 'now',
+            likes,
+            liked: p.liked === true
+          };
+          if (typeof fixed.authorId !== 'string' || !fixed.authorId) delete fixed.authorId;
+          if (typeof fixed.authorTag !== 'string') delete fixed.authorTag;
+          if (fixed.authorCosmetics !== undefined) {
+            const cos = normalizeAuthorCosmetics(fixed.authorCosmetics);
+            if (cos) fixed.authorCosmetics = cos; else delete fixed.authorCosmetics;
+          }
+          return fixed;
+        }
+      );
+      let postsChanged = posts.changed;
+      const cleanPosts = posts.list.map((p) => normalizePostAuthorMeta(p, () => { postsChanged = true; }));
+      if (postsChanged || cleanPosts.some((p, i) => p !== posts.list[i])) { target.posts = cleanPosts; changed = true; }
+
+      const proofs = normalizeRecordList(target.proofs, (pr) => isPlainObject(pr) && typeof pr.challenge === 'string' && pr.challenge, (pr) => {
+        if (!isPlainObject(pr) || typeof pr.challenge !== 'string' || !pr.challenge) return null;
+        return { ...pr, challenge: pr.challenge, note: typeof pr.note === 'string' ? pr.note : 'proof.png' };
+      });
+      if (proofs.changed) { target.proofs = proofs.list; changed = true; }
+
+      const clashes = normalizeRecordList(target.clashes, (c) => isPlainObject(c) && typeof c.a === 'string' && c.a && typeof c.b === 'string' && c.b, (c) => {
+        if (!isPlainObject(c) || typeof c.a !== 'string' || !c.a || typeof c.b !== 'string' || !c.b) return null;
+        return { ...c, a: c.a, b: c.b, mode: typeof c.mode === 'string' && c.mode ? c.mode : 'BO3' };
+      });
+      if (clashes.changed) { target.clashes = clashes.list; changed = true; }
+
+      return changed;
+    }
+
+    // Canonical normalizer: sanitizes every persisted field, drops unknown/legacy fields
+    // that are not part of the schema, and returns true when anything had to be repaired.
+    const SCHEMA_FIELDS = ['schemaVersion', 'stateRev', 'stateUpdatedAt', 'lang', 'user', 'lastDailyClaimDate', 'lastPostXpDate', 'activeRoute', 'feedTab', 'following', 'shopCat', 'posts', 'proofs', 'clashes', 'ownedIds', 'equipped'];
+    function normalizeState(target = state) {
+      let changed = false;
+      // B3: legacy dailyClaimed fallback must run BEFORE unknown fields are stripped below,
+      // otherwise a legacy save would lose its "already claimed" marker (duplicate reward).
+      if (normalizeDailyState(target)) changed = true;
+      for (const key of Object.keys(target)) {
+        if (!SCHEMA_FIELDS.includes(key)) { delete target[key]; changed = true; }
+      }
+      if (target.schemaVersion !== SCHEMA_VERSION) { target.schemaVersion = SCHEMA_VERSION; changed = true; }
+      const rev = Number.isFinite(target.stateRev) && target.stateRev >= 0 ? Math.floor(target.stateRev) : 0;
+      if (target.stateRev !== rev) { target.stateRev = rev; changed = true; }
+      const ts = Number.isFinite(target.stateUpdatedAt) && target.stateUpdatedAt >= 0 ? Math.floor(target.stateUpdatedAt) : 0;
+      if (target.stateUpdatedAt !== ts) { target.stateUpdatedAt = ts; changed = true; }
+      if (normalizeUserState(target)) changed = true;
+      if (normalizeInventoryState(target)) changed = true;
+      if (normalizeContentState(target)) changed = true;
+      return changed;
+    }
+
+    // ---- B6: persist with guaranteed failure handling -------------------------------------
+    let storageFailureToastShown = false;
+    let lastSaveOk = true;
+
+    function showSaveFailure(reason) {
+      if (storageFailureToastShown) return; // one notice per failure episode, no toast spam
+      storageFailureToastShown = true;
+      toast(reason === 'quota' ? t('toast_storage_full') : t('toast_save_failed'));
+    }
+
+    // ---- B10: cross-tab synchronization (simplified, last-write-wins) ------------------
+    // Contract:
+    //  * a successful save writes the whole local snapshot with a fresh stateUpdatedAt
+    //    (strictly newer than the timestamp currently in storage) and stateRev = rev + 1;
+    //  * an incoming `storage` event may write back the selected winner, but never an older
+    //    snapshot. A valid snapshot replaces the local business state only when it wins the
+    //    deterministic order:
+    //    stateUpdatedAt, then stateRev, then canonical payload (JSON string compare);
+    //    equal or older snapshots are ignored;
+    //  * local UI fields stay local: lang, activeRoute, feedTab, shopCat;
+    //  * a failed local save keeps its unconfirmed changes in this tab (B6) and ignores
+    //    incoming snapshots until the next successful save;
+    //  * no three-way merge, no summing XP/CQ: concurrent edits are resolved by the
+    //    winner-takes-the-snapshot rule, not preserved.
+    const SYNC_UI_FIELDS = ['lang', 'activeRoute', 'feedTab', 'shopCat'];
+    let lastSavedKey = null; // snapshot key known to match what was loaded/saved/adopted
+    let hasUnconfirmedChanges = false;
+
+    const cloneState = (s) => JSON.parse(JSON.stringify(s));
+    function snapshotKey(s) {
+      const copy = { ...s };
+      delete copy.stateRev;
+      delete copy.stateUpdatedAt;
+      return JSON.stringify(copy);
+    }
+    function businessKey(s) {
+      const copy = { ...s };
+      delete copy.stateRev;
+      delete copy.stateUpdatedAt;
+      delete copy.schemaVersion;
+      for (const f of SYNC_UI_FIELDS) delete copy[f];
+      return JSON.stringify(copy);
+    }
+
+    function normalizeIncoming(rawText) {
+      if (typeof rawText !== 'string' || !rawText) return null;
+      let parsed;
+      try { parsed = JSON.parse(rawText); } catch { return null; }
+      if (!isPlainObject(parsed)) return null;
+      if (readSchemaVersion(parsed) > SCHEMA_VERSION) return null; // newer app version: ignore
+      let migrated;
+      try { migrated = runMigrations(parsed).data; } catch { return null; }
+      const candidate = { ...zeroState(), ...migrated };
+      try { normalizeState(candidate); } catch { return null; }
+      return candidate;
+    }
+
+    // Positive when `a` wins over `b`. Pure function of snapshots: every tab picks the same winner.
+    function compareSnapshots(a, b) {
+      const num = (v) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
+      const at = num(a.stateUpdatedAt), bt = num(b.stateUpdatedAt);
+      if (at !== bt) return at - bt;
+      const ar = num(a.stateRev), br = num(b.stateRev);
+      if (ar !== br) return ar - br;
+      const ak = businessKey(a), bk = businessKey(b);
+      return ak === bk ? 0 : (ak > bk ? 1 : -1);
+    }
+
+    function adoptIncoming(incoming) {
+      const next = cloneState(incoming);
+      for (const f of SYNC_UI_FIELDS) next[f] = state[f];
+      for (const k of Object.keys(state)) delete state[k];
+      Object.assign(state, next);
+      lastSavedKey = snapshotKey(state);
+      try { renderAll(); } catch {}
+    }
+
+    // Write an adopted winner back only when storage is not already newer. The read and write
+    // cannot be atomic with localStorage, so a concurrent writer may still win after the check;
+    // its storage event will be reconciled normally. An identical raw value is not written again,
+    // which prevents a storage-event echo loop.
+    function persistAdoptedSnapshot() {
+      const json = JSON.stringify(state);
+      if (typeof json !== 'string') return false;
+      const current = storageGet(STORAGE_KEY);
+      if (!current.ok) return false;
+      if (current.value === json) return true;
+      if (current.value) {
+        const stored = normalizeIncoming(current.value);
+        if (stored && compareSnapshots(stored, state) > 0) {
+          // A newer writer won between the event and this read. Follow that winner in
+          // memory instead of leaving the UI behind the value that is actually stored.
+          adoptIncoming(stored);
+          return true;
+        }
+      }
+      try { return storageSetDetailed(STORAGE_KEY, json).ok; } catch { return false; }
+    }
+
+    // Handles an incoming save from another tab. A winning snapshot is also written back so the
+    // selected in-memory state and localStorage converge when storage is available.
+    function reconcileIncoming(rawText) {
+      if (typeof rawText !== 'string' || !rawText) return;
+      const incoming = normalizeIncoming(rawText);
+      if (!incoming) return; // malformed / future / unsupported payload: keep local state
+      if (hasUnconfirmedChanges) return; // keep this tab's unsaved in-memory state (B6)
+      if (compareSnapshots(incoming, state) <= 0) return; // stale or duplicate: adopt nothing
+      if (businessKey(incoming) === businessKey(state)) {
+        // Identical data, newer stamp: remember it without repainting or writing.
+        state.stateRev = incoming.stateRev;
+        state.stateUpdatedAt = incoming.stateUpdatedAt;
+        lastSavedKey = snapshotKey(state);
+        return;
+      }
+      adoptIncoming(incoming);
+      persistAdoptedSnapshot();
+    }
+
+    // Fresh commit timestamp. Reads (never writes) storage so a new save moves ahead of the
+    // revision currently stored; local monotonicity holds even if the wall clock steps back.
+    function nextCommitTimestamp(localTs) {
+      let ts = Math.max(Date.now(), (Number.isFinite(localTs) ? localTs : 0) + 1);
+      const stored = storageGet(STORAGE_KEY);
+      if (stored.ok && stored.value) {
+        try {
+          const parsed = JSON.parse(stored.value);
+          if (isPlainObject(parsed) && readSchemaVersion(parsed) <= SCHEMA_VERSION) {
+            const storedTs = Number(parsed.stateUpdatedAt);
+            if (Number.isFinite(storedTs) && storedTs >= 0) ts = Math.max(ts, Math.floor(storedTs) + 1);
+          }
+        } catch { /* unreadable stored value: local timestamp is enough */ }
+      }
+      return ts;
+    }
+
+    // Returns true only when the state was actually written (or already matched storage).
+    // Never throws, never clears data, never retries automatically: the in-memory state
+    // stays authoritative and the user is told if the save failed (B6).
+    function persist(renderFn) {
+      let ok = false;
+      let reason = 'unavailable';
+      try {
+        normalizeState();
+        if (lastSavedKey !== null && snapshotKey(state) === lastSavedKey) {
+          // Nothing changed since the last known stored state: skip the redundant write.
+          try { (renderFn || renderAll)(); } catch {}
+          return true;
+        }
+        const candidate = cloneState(state);
+        candidate.schemaVersion = SCHEMA_VERSION;
+        candidate.stateRev = (Number.isFinite(state.stateRev) && state.stateRev >= 0 ? Math.floor(state.stateRev) : 0) + 1;
+        candidate.stateUpdatedAt = nextCommitTimestamp(state.stateUpdatedAt);
+        const json = JSON.stringify(candidate);
+        if (typeof json === 'string') {
+          const res = storageSetDetailed(STORAGE_KEY, json);
+          ok = res.ok; reason = res.reason;
+          if (ok) {
+            state.stateRev = candidate.stateRev;
+            state.stateUpdatedAt = candidate.stateUpdatedAt;
+            lastSavedKey = snapshotKey(candidate);
+            hasUnconfirmedChanges = false;
+          }
+        }
+      } catch { ok = false; reason = 'unavailable'; }
+      lastSaveOk = ok;
+      // Never let a failed save break rendering of the current in-memory state.
+      try { (renderFn || renderAll)(); } catch {}
+      if (!ok) {
+        hasUnconfirmedChanges = true;
+        try { showSaveFailure(reason); } catch {}
+      } else {
+        storageFailureToastShown = false;
+      }
+      return ok;
+    }
+
+    // Initial load normalization + one-time migration write (only if something actually changed
+    // and storage was readable; a failed write leaves the user's existing value untouched).
+    const normalizedOnLoad = normalizeState();
+    const migratedOnLoad = initialLoad.sourceVersion !== SCHEMA_VERSION;
+    // A save from a newer app version was already copied to SAFETY_BACKUP_KEY: do not overwrite
+    // it automatically on load; it is replaced only after an explicit user action.
+    const futureSaveProtected = initialLoad.sourceVersion > SCHEMA_VERSION;
+    if (initialLoad.storageOk && !initialLoad.corrupt && initialLoad.raw !== null && !futureSaveProtected) {
+      if (normalizedOnLoad || migratedOnLoad) {
+        const candidate = cloneState(state);
+        candidate.stateRev = (Number.isFinite(state.stateRev) && state.stateRev >= 0 ? Math.floor(state.stateRev) : 0) + 1;
+        candidate.stateUpdatedAt = Math.max(Date.now(), (Number.isFinite(state.stateUpdatedAt) ? state.stateUpdatedAt : 0) + 1);
+        const json = JSON.stringify(candidate);
+        if (storageSet(STORAGE_KEY, json)) {
+          state.stateRev = candidate.stateRev;
+          state.stateUpdatedAt = candidate.stateUpdatedAt;
+          lastSavedKey = snapshotKey(candidate);
+        }
+      } else {
+        lastSavedKey = snapshotKey(state);
+      }
+    }
+
+    const t = (k) => I18N[state.lang]?.[k] ?? I18N.en[k] ?? k;
+    const toast = (msg) => {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.getElementById('toastWrap').appendChild(el);
+      setTimeout(() => el.remove(), 2400);
+    };
+    const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    // Feed / follows local model. Supabase-ready shape: posts.authorId -> auth users id,
+    // following entries -> (follower_id, following_id, created_at). No remote calls yet.
+    const postAuthorId = (p) => (typeof p.authorId === 'string' && p.authorId) ? p.authorId : state.user.id;
+    const isFollowingAuthor = (authorId) => state.following.some((f) => f.authorId === authorId);
+
+    // B8: author cosmetics. A post stores a snapshot of its author's cosmetics at
+    // publication time (authorCosmetics) plus author initials (authorTag) — the same
+    // shape a server-backed profile would provide. Display always resolves from the
+    // author snapshot; it never borrows the current user's equipped items.
+    function cosmeticItemFor(category, id) {
+      if (typeof id !== 'string' || !id) return null;
+      const item = SHOP_CATALOG.find((i) => i.id === id);
+      return item && item.category === category ? item : null;
+    }
+    function snapshotEquippedCosmetics(equipped = state.equipped) {
+      const out = {};
+      for (const category of EQUIP_CATEGORIES) {
+        const item = cosmeticItemFor(category, equipped?.[category]);
+        out[category] = item ? item.id : null;
+      }
+      return out;
+    }
+    function normalizeAuthorCosmetics(value) {
+      if (!isPlainObject(value)) return null;
+      const out = {};
+      for (const category of EQUIP_CATEGORIES) {
+        const item = cosmeticItemFor(category, value[category]);
+        out[category] = item ? item.id : null;
+      }
+      return out;
+    }
+    function normalizePostAuthorMeta(post, markChanged) {
+      let changed = false;
+      if (post.authorId !== undefined && (typeof post.authorId !== 'string' || !post.authorId)) {
+        delete post.authorId; changed = true;
+      }
+      if (post.authorTag !== undefined && typeof post.authorTag !== 'string') {
+        delete post.authorTag; changed = true;
+      }
+      if (post.authorCosmetics !== undefined) {
+        const norm = normalizeAuthorCosmetics(post.authorCosmetics);
+        if (!norm) { delete post.authorCosmetics; changed = true; }
+        else if (JSON.stringify(norm) !== JSON.stringify(post.authorCosmetics)) {
+          post.authorCosmetics = norm; changed = true;
+        }
+      }
+      if (changed) markChanged();
+      return post;
+    }
+    function authorCosmetics(authorId, p) {
+      // B8: own posts (explicit authorId === current user) show the current profile look;
+      // posts of other authors show the snapshot saved with the post; legacy posts with
+      // no author/snapshot fall back to the base look (never the local user's cosmetics).
+      const isOwnPost = typeof p?.authorId === 'string' && p.authorId === state.user.id;
+      const snap = isOwnPost
+        ? snapshotEquippedCosmetics(state.equipped)
+        : (isPlainObject(p?.authorCosmetics) ? p.authorCosmetics : null);
+      const frame = cosmeticItemFor('frame', snap?.frame);
+      const name = cosmeticItemFor('name', snap?.name);
+      const title = cosmeticItemFor('title', snap?.title);
+      const fx = cosmeticItemFor('fx', snap?.fx);
+      const banner = cosmeticItemFor('banner', snap?.banner);
+      return {
+        frameClass: frame?.cssClass || '',
+        nameClass: name?.cssClass || '',
+        titleLabel: title?.label || '',
+        fxClass: fx?.cssClass || '',
+        bannerId: banner?.id || ''
+      };
+    }
+    function postCreatedAt(p) {
+      if (Number.isFinite(p?.createdAt)) return p.createdAt;
+      const raw = String(p?.id || '');
+      const parsed = /^[0-9a-z]+$/i.test(raw) ? parseInt(raw, 36) : NaN;
+      return Number.isFinite(parsed) && parsed > 946684800000 ? parsed : 0;
+    }
+
+    function applyFeedTabs() {
+      document.querySelectorAll('#view-feed .tabs [data-tab]').forEach((tab) => {
+        const active = tab.dataset.tab === state.feedTab;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function refreshDailyButton() {
+      const dBtn = document.getElementById('dailyClaimBtn');
+      if (!dBtn) return;
+      const ready = canClaimDaily();
+      dBtn.textContent = ready ? t('daily_claim') : t('daily_claimed');
+      dBtn.disabled = !ready;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.getElementById('searchInput').placeholder = t('search_placeholder');
+      document.getElementById('composerInput').placeholder = t('composer_placeholder');
+      document.getElementById('langSelect').value = state.lang;
+      refreshDailyButton();
+    }
+
+    function addTickerIfNeeded(el, item) {
+      el.querySelectorAll('.meme-ticker').forEach((n) => n.remove());
+      if (item?.ticker) {
+        const div = document.createElement('div');
+        div.className = 'meme-ticker';
+        div.innerHTML = `<span>${esc(item.ticker.repeat(4))}</span>`;
+        el.appendChild(div);
+      }
+    }
+
+    function applyCosmetics() {
+      const eq = state.equipped;
+      const pr = { ...eq, ...Object.fromEntries(Object.entries(previewOverride).filter(([,v]) => v)) };
+
+      const get = (id) => SHOP_CATALOG.find((i) => i.id === id);
+      const eqFrame = get(eq.frame), eqBanner = get(eq.banner), eqName = get(eq.name), eqTitle = get(eq.title), eqFx = get(eq.fx);
+      const prFrame = get(pr.frame), prBanner = get(pr.banner), prName = get(pr.name), prTitle = get(pr.title), prFx = get(pr.fx);
+
+      ['userAvatar', 'composerAvatar', 'profileAvatar'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.className = 'avatar ' + (id === 'userAvatar' ? 'avatar-sm ' : '') + (eqFrame?.cssClass || '');
+      });
+      const pAv = document.getElementById('previewAvatar');
+      pAv.className = 'avatar ' + (prFrame?.cssClass || '');
+
+      const pName = document.getElementById('previewName');
+      pName.textContent = state.user.name;
+      pName.className = 'display ' + (prName?.cssClass || '');
+
+      const profName = document.getElementById('profileName');
+      profName.textContent = state.user.name;
+      profName.className = 'display ' + (eqName?.cssClass || '');
+
+      const pTitle = document.getElementById('previewTitle');
+      if (prTitle?.label) { pTitle.textContent = prTitle.label; pTitle.classList.remove('hidden'); } else pTitle.classList.add('hidden');
+
+      const profTitle = document.getElementById('profileTitle');
+      if (eqTitle?.label) { profTitle.textContent = eqTitle.label; profTitle.classList.remove('hidden'); } else profTitle.classList.add('hidden');
+
+      const strip = document.getElementById('shopLivePreview');
+      strip.className = 'preview-strip ' + (prBanner?.cssClass || 'banner-default') + (prFx?.cssClass ? ' ' + prFx.cssClass : '');
+      addTickerIfNeeded(strip, prBanner);
+
+      const war = document.getElementById('warCard');
+      war.className = 'preview-strip ' + (eqBanner?.cssClass || 'banner-default') + (eqFx?.cssClass ? ' ' + eqFx.cssClass : '');
+      war.style.padding = '28px 24px';
+      addTickerIfNeeded(war, eqBanner);
+
+      const eqItems = [eqFrame, eqBanner, eqName, eqTitle, eqFx].filter(Boolean);
+      const railEq = document.getElementById('railEquipped');
+      railEq.className = eqItems.length ? '' : 'rail-empty';
+      railEq.innerHTML = eqItems.length
+        ? eqItems.map((i) => `<div class="rail-row" style="margin-bottom:6px;"><span style="font-size:12.5px;font-weight:600;">${esc(i.name)}</span><span class="rarity-chip rar-${i.rarity}">${i.category}</span></div>`).join('')
+        : t('equipped_empty');
+    }
+
+    function renderShop() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = state.shopCat === 'all' || SHOP_CATALOG.some((i) => i.category === state.shopCat) ? state.shopCat : 'all';
+      // B9: the highlighted tab always mirrors the category actually used for filtering.
+      document.querySelectorAll('#shopTabs .tab').forEach((tab) => {
+        const active = tab.dataset.shopCat === cat;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      const items = SHOP_CATALOG.filter((i) => (cat === 'all' || i.category === cat) && (!q || i.name.toLowerCase().includes(q)));
+      document.getElementById('shopGrid').innerHTML = items.map((item) => {
+        const owned = state.ownedIds.includes(item.id);
+        const equipped = state.equipped[item.category] === item.id;
+        let previewHtml = '';
+        if (item.category === 'banner') previewHtml = `<div class="${item.cssClass}" style="position:absolute;inset:0;">${item.ticker ? `<div class="meme-ticker"><span>${esc(item.ticker.repeat(3))}</span></div>` : ''}</div>`;
+        else if (item.category === 'frame') previewHtml = `<div class="avatar ${item.cssClass}" style="width:46px;height:46px;">${esc(state.user.tag)}</div>`;
+        else if (item.category === 'name') previewHtml = `<span class="display ${item.cssClass}" style="font-size:20px;font-weight:700;">${esc(state.user.name)}</span>`;
+        else if (item.category === 'title') previewHtml = `<span class="title-pill">${esc(item.label)}</span>`;
+        else previewHtml = `<div class="panel ${item.cssClass}" style="width:82%;height:50px;"></div>`;
+
+        return `
+          <div class="panel shop-card">
+            <div class="shop-preview">${previewHtml}</div>
+            <div class="rail-head"><strong style="font-size:13px;">${esc(item.name)}</strong><span class="rarity-chip rar-${item.rarity}">${item.rarity}</span></div>
+            <div class="rail-head" style="margin-top:auto;gap:6px;flex-wrap:wrap;">
+              <span class="tabular" style="color:#fde68a;font-weight:700;font-size:12.5px;">${item.price} CQ</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn" style="height:28px;padding:0 9px;font-size:11.5px;" data-preview-id="${item.id}">${t('preview')}</button>
+                ${equipped ? `<button class="btn btn-equipped" style="height:28px;padding:0 9px;font-size:11.5px;" data-shop="unequip" data-id="${item.id}">${t('equipped')}</button>`
+                  : owned ? `<button class="btn" style="height:28px;padding:0 9px;font-size:11.5px;" data-shop="equip" data-id="${item.id}">${t('equip')}</button>`
+                  : `<button class="btn btn-primary" style="height:28px;padding:0 9px;font-size:11.5px;" data-shop="buy" data-id="${item.id}">${t('buy')}</button>`}
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyI18n();
+      const prog = computeLevelProgress(state.user.xp);
+      const balance = sanitizeCq(state.user.balance);
+      document.getElementById('userName').textContent = state.user.name;
+      document.getElementById('userLevel').textContent = `LVL ${prog.level}`;
+      document.getElementById('walletPill').textContent = `${balance.toLocaleString()} CQ`;
+      document.getElementById('sidebarLevel').textContent = `LEVEL ${prog.level}`;
+      document.getElementById('sidebarXp').textContent = `${prog.xpIntoLevel.toLocaleString()} / ${prog.xpNext.toLocaleString()} XP`;
+      document.getElementById('sidebarXpBar').style.width = `${prog.progressPct}%`;
+      document.getElementById('profileMeta').textContent = `LVL ${prog.level} · ${prog.xpIntoLevel} XP · ${balance} CQ`;
+      document.getElementById('ownedCount').textContent = String(state.ownedIds.length);
+      document.getElementById('railProofs').textContent = `${state.proofs.length} pending_review`;
+
+      applyFeedTabs();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const followedHasAny = state.following.length > 0;
+      let posts = state.posts.filter((p) => state.feedTab !== 'following' || isFollowingAuthor(postAuthorId(p)));
+      if (q) posts = posts.filter((p) => (typeof p.text === 'string' ? p.text.toLowerCase().includes(q) : false));
+      if (state.feedTab === 'new') posts = [...posts].sort((a, b) => postCreatedAt(b) - postCreatedAt(a));
+
+      let emptyHtml;
+      if (state.feedTab === 'following' && !followedHasAny) {
+        emptyHtml = `<div class="empty-icon">CQ</div><div style="font-weight:700;">${esc(t('feed_following_empty_title'))}</div><div class="muted">${esc(t('feed_following_empty_hint'))}</div>`;
+      } else if (state.feedTab === 'following' && !q) {
+        emptyHtml = `<div class="empty-icon">CQ</div><div style="font-weight:700;">${esc(t('feed_following_no_posts'))}</div>`;
+      } else if (q) {
+        emptyHtml = `<div class="empty-icon">CQ</div><div style="font-weight:700;">${esc(t('feed_search_empty'))}</div>`;
+      } else {
+        emptyHtml = `<div class="empty-icon">CQ</div><div style="font-weight:700;">${esc(t('feed_empty'))}</div>`;
+      }
+
+      document.getElementById('feedList').innerHTML = posts.length ? posts.map((p) => {
+        const authorId = postAuthorId(p);
+        const cos = authorCosmetics(authorId, p);
+        // B8: avatar initials belong to the post's author. Only legacy OWN posts
+        // (no stored authorTag) fall back to the current profile tag.
+        const authorTag = (typeof p.authorTag === 'string' && p.authorTag)
+          ? p.authorTag
+          : (authorId === state.user.id ? state.user.tag : '');
+        const followBtn = authorId !== state.user.id
+          ? `<button class="react-btn ${isFollowingAuthor(authorId) ? 'active' : ''}" data-follow="${esc(authorId)}">${esc(isFollowingAuthor(authorId) ? t('unfollow') : t('follow'))}</button>`
+          : '';
+        const deleteBtn = authorId === state.user.id
+          ? `<button class="react-btn" data-delete-post="${esc(p.id)}">${esc(t('delete_post'))}</button>`
+          : '';
+        const fxClass = cos.fxClass ? ` ${cos.fxClass}` : '';
+        const fxAttr = cos.fxClass ? ` data-fx="${cos.fxClass}"` : '';
+        return `
+        <article class="panel post-card${fxClass}"${fxAttr}>
+          <div class="post-meta"><div class="post-author"><div class="avatar ${cos.frameClass}">${esc(authorTag)}</div><div><strong class="${cos.nameClass}">${esc(p.author)}</strong>${cos.titleLabel ? `<div><span class="title-pill" style="margin-top:2px;">${esc(cos.titleLabel)}</span></div>` : ''}<div class="muted">${esc(p.time)}</div></div></div></div>
+          <p>${esc(p.text)}</p>
+          <div class="post-footer"><button class="react-btn ${p.liked?'active':''}" data-like="${p.id}">♥ ${p.likes}</button><span style="display:flex;gap:8px;align-items:center;">${followBtn}${deleteBtn}</span></div>
+        </article>`;
+      }).join('')
+        : `<div class="panel empty-state">${emptyHtml}</div>`;
+
+      document.getElementById('proofsList').innerHTML = state.proofs.length ? state.proofs.map((pr) => `<div class="panel sub-card"><strong>${esc(pr.challenge)}</strong><div class="muted">${esc(pr.note)} · pending_review</div></div>`).join('') : `<div class="panel empty-state"><div class="muted">0 proofs</div></div>`;
+      document.getElementById('clashList').innerHTML = state.clashes.length ? state.clashes.map((c) => `<div class="panel sub-card"><strong>${esc(c.a)} VS ${esc(c.b)}</strong><div class="muted">${esc(c.mode)}</div></div>`).join('') : `<div class="panel empty-state" style="grid-column:1/-1;"><div class="muted">0 lobbies</div></div>`;
+
+      applyCosmetics();
+      renderShop();
+    }
+
+    function openModal(html, bind) {
+      const b = document.getElementById('modalBackdrop');
+      const card = document.getElementById('modalCard');
+      card.innerHTML = html;
+      b.classList.remove('hidden');
+      bind(card, () => b.classList.add('hidden'));
+    }
+
+    function applyRoute(route) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.add('hidden'));
+      document.getElementById(`view-${route}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-group [data-route], .top-nav [data-route], .mobile-nav [data-route], .top-actions [data-route]').forEach((el) => {
+        const active = el.dataset.route === route;
+        el.classList.toggle('active', active);
+        if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+      });
+    }
+
+    function setRoute(route) {
+      route = resolveRoute(route);
+      state.activeRoute = route;
+      applyRoute(route);
+      persist();
+    }
+
+    document.querySelectorAll('[data-route]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); setRoute(el.dataset.route); }));
+    document.getElementById('langSelect').addEventListener('change', (e) => { state.lang = e.target.value; if (persist()) toast(t('toast_lang')); });
+    document.getElementById('searchInput').addEventListener('input', renderAll);
+    document.querySelectorAll('#view-feed .tabs [data-tab]').forEach((tab) => tab.addEventListener('click', () => {
+      if (!FEED_TABS.includes(tab.dataset.tab) || state.feedTab === tab.dataset.tab) return;
+      state.feedTab = tab.dataset.tab;
+      applyFeedTabs();
+      persist();
+    }));
+    document.querySelectorAll('#shopTabs .tab').forEach((tab) => tab.addEventListener('click', () => {
+      const nextCat = tab.dataset.shopCat;
+      if (nextCat !== 'all' && !SHOP_CATALOG.some((i) => i.category === nextCat)) return;
+      if (state.shopCat === nextCat) return; // clicking the active category is a no-op
+      state.shopCat = nextCat;
+      persist(renderShop); // B9: survive reload; only the shop panel needs repainting
+    }));
+    document.getElementById('clearPreviewBtn').addEventListener('click', () => { previewOverride = { banner:null, frame:null, name:null, title:null, fx:null }; applyCosmetics(); });
+
+    document.getElementById('shopGrid').addEventListener('click', (e) => {
+      const prevBtn = e.target.closest('[data-preview-id]');
+      if (prevBtn) {
+        const item = SHOP_CATALOG.find((i) => i.id === prevBtn.dataset.previewId);
+        if (item) { previewOverride[item.category] = item.id; applyCosmetics(); }
+        return;
+      }
+      const btn = e.target.closest('[data-shop]');
+      if (!btn) return;
+      const item = SHOP_CATALOG.find((i) => i.id === btn.dataset.id);
+      if (!item) return;
+      const act = btn.dataset.shop;
+      if (act === 'buy') {
+        const result = buyShopItem(item);
+        if (!result.ok) {
+          if (result.reason === 'insufficient_funds') toast(t('toast_no_cq'));
+          return;
+        }
+      } else if (act === 'equip') {
+        if (!state.ownedIds.includes(item.id)) return;
+        state.equipped[item.category] = item.id;
+      } else if (act === 'unequip') {
+        if (state.equipped[item.category] !== item.id) return;
+        state.equipped[item.category] = null;
+      } else return;
+      persist();
+    });
+
+    document.getElementById('dailyClaimBtn').addEventListener('click', () => {
+      if (!tryClaimDailyReward()) return;
+      if (persist()) toast(t('toast_daily'));
+    });
+
+    // Restore availability automatically when the local calendar day changes while the page stays open.
+    let dailyRefreshTimer = null;
+    function scheduleDailyRefresh() {
+      if (dailyRefreshTimer !== null) clearTimeout(dailyRefreshTimer);
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 50);
+      const delay = nextMidnight.getTime() - now.getTime();
+      if (!Number.isFinite(delay) || delay <= 0) { dailyRefreshTimer = null; return; }
+      dailyRefreshTimer = setTimeout(() => {
+        dailyRefreshTimer = null;
+        refreshDailyButton();
+        scheduleDailyRefresh();
+      }, Math.min(delay, 2147483647));
+    }
+    window.addEventListener('focus', refreshDailyButton);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDailyButton(); });
+    scheduleDailyRefresh();
+
+    document.getElementById('composerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('composerInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      // B8: store the author's cosmetics snapshot and initials with the post so the
+      // publication keeps its author's look independently of later inventory changes.
+      state.posts.unshift({
+        id: Date.now().toString(36),
+        authorId: state.user.id,
+        authorTag: state.user.tag,
+        authorCosmetics: snapshotEquippedCosmetics(state.equipped),
+        author: state.user.name,
+        createdAt: Date.now(),
+        time: 'now',
+        text,
+        likes: 0,
+        liked: false
+      });
+       grantDailyPostXp();
+      inp.value = '';
+      persist();
+    });
+
+    document.getElementById('feedList').addEventListener('click', (e) => {
+      const deleteBtn = e.target.closest('[data-delete-post]');
+      if (deleteBtn) {
+        const post = state.posts.find((x) => x.id === deleteBtn.dataset.deletePost);
+        if (!post || postAuthorId(post) !== state.user.id) return;
+        state.posts = state.posts.filter((x) => x.id !== post.id);
+        persist();
+        return;
+      }
+      const followBtn = e.target.closest('[data-follow]');
+      if (followBtn) {
+        const authorId = followBtn.dataset.follow;
+        if (!authorId || authorId === state.user.id) return;
+        if (isFollowingAuthor(authorId)) {
+          state.following = state.following.filter((f) => f.authorId !== authorId);
+        } else {
+          state.following.push({ authorId, createdAt: Date.now() });
+        }
+        persist();
+        return;
+      }
+      const btn = e.target.closest('[data-like]');
+      if (!btn) return;
+      const p = state.posts.find((x) => x.id === btn.dataset.like);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      persist();
+    });
+
+    document.getElementById('authOpenBtn').addEventListener('click', () => openModal(`
+      <h3 class="display" style="font-size:20px;">CONQUEST Auth / Profile</h3>
+      <div class="field"><label>Username</label><input id="mName" value="${esc(state.user.name)}" /></div>
+      <div class="field"><label>Tag (2-3 chars)</label><input id="mTag" maxlength="3" value="${esc(state.user.tag)}" /></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn" id="mCancel">Cancel</button><button class="btn btn-primary" id="mSave">Save</button></div>
+    `, (card, close) => {
+      card.querySelector('#mCancel').onclick = close;
+      card.querySelector('#mSave').onclick = () => {
+        state.user.name = card.querySelector('#mName').value.trim() || 'Guest Player';
+        state.user.tag = (card.querySelector('#mTag').value.trim() || 'ME').toUpperCase();
+        close(); persist();
+      };
+    }));
+
+    document.getElementById('submitProofBtn').addEventListener('click', () => openModal(`
+      <h3 class="display" style="font-size:20px;">Submit Proof</h3>
+      <div class="field"><label>Challenge</label><input id="prCh" placeholder="Headshot Master" /></div>
+      <div class="field"><label>Screenshot / Match ID</label><input id="prNote" placeholder="match_9921.png" /></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn" id="mCancel">Cancel</button><button class="btn btn-primary" id="mSave">Submit</button></div>
+    `, (card, close) => {
+      card.querySelector('#mCancel').onclick = close;
+      card.querySelector('#mSave').onclick = () => {
+        const challenge = card.querySelector('#prCh').value.trim();
+        if (!challenge) return;
+        state.proofs.unshift({ challenge, note: card.querySelector('#prNote').value.trim() || 'proof.png' });
+        close(); persist();
+      };
+    }));
+
+    document.getElementById('createLobbyBtn').addEventListener('click', () => openModal(`
+      <h3 class="display" style="font-size:20px;">Create Clash Lobby</h3>
+      <div class="field"><label>Team A</label><input id="clA" placeholder="ALPHA" /></div>
+      <div class="field"><label>Team B</label><input id="clB" placeholder="OMEGA" /></div>
+      <div class="field"><label>Mode</label><input id="clM" value="BO3" /></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn" id="mCancel">Cancel</button><button class="btn btn-primary" id="mSave">Create</button></div>
+    `, (card, close) => {
+      card.querySelector('#mCancel').onclick = close;
+      card.querySelector('#mSave').onclick = () => {
+        const a = card.querySelector('#clA').value.trim(), b = card.querySelector('#clB').value.trim();
+        if (!a || !b) return;
+        state.clashes.unshift({ a, b, mode: card.querySelector('#clM').value.trim() || 'BO3' });
+        close(); persist();
+      };
+    }));
+
+    document.getElementById('addTestCoinsBtn').addEventListener('click', () => { grantCq(500); if (persist()) toast('+500 CQ'); });
+    document.getElementById('resetStateBtn').addEventListener('click', () => { state = zeroState(); previewOverride = { banner:null, frame:null, name:null, title:null, fx:null }; persist(); });
+
+    // B10: storage events are delivered only to OTHER tabs of the same origin.
+    window.addEventListener('storage', (e) => {
+      try {
+        if (!e || e.key !== STORAGE_KEY) return; // ignore unrelated keys and storage.clear() (key === null)
+        if (e.storageArea !== undefined && e.storageArea !== null && e.storageArea !== localStorage) return;
+        if (e.newValue === null) return; // removed/cleared externally: never wipe local state
+        if (typeof e.newValue !== 'string') return;
+        reconcileIncoming(e.newValue);
+      } catch { /* malformed external event must never break the app */ }
+    });
+
+    state.activeRoute = resolveRoute(state.activeRoute);
+    renderAll();
+    applyRoute(state.activeRoute);
+    if (initialLoad.corrupt && initialLoad.storageOk) toast(t('toast_load_corrupt'));
+  </script>
+</body>
+</html>
